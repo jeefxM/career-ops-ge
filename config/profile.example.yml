@@ -1,0 +1,58 @@
+# Career-Ops Profile — Georgian Market Template
+# Copy this to config/profile.yml and fill in your details.
+
+candidate:
+  full_name: "Your Name / შენი სახელი"
+  email: "your@email.com"
+  phone: ""
+  location: "Tbilisi, Georgia"
+  linkedin: ""
+  portfolio_url: ""
+  github: ""
+
+target_roles:
+  primary:
+    - "Full-Stack Developer"
+    - "Frontend Developer"
+    - "Backend Developer"
+  archetypes:
+    - name: "Full-Stack Developer"
+      level: "Mid-Senior"
+      fit: "primary"
+    - name: "Frontend Developer"
+      level: "Mid-Senior"
+      fit: "primary"
+    - name: "Backend Developer"
+      level: "Mid-Senior"
+      fit: "primary"
+    - name: "DevOps Engineer"
+      level: "Mid"
+      fit: "secondary"
+    - name: "QA Engineer"
+      level: "Mid-Senior"
+      fit: "secondary"
+
+narrative:
+  headline: "Your one-line headline"
+  exit_story: "Your story — why you're looking, what you bring"
+  superpowers:
+    - "Your strength 1"
+    - "Your strength 2"
+    - "Your strength 3"
+  proof_points:
+    - name: "Project 1"
+      url: ""
+      hero_metric: "What you achieved"
+
+compensation:
+  target_range: "3000-6000 GEL"  # or $1500-$3000 USD
+  currency: "GEL"
+  minimum: "2500 GEL"
+  location_flexibility: "Tbilisi preferred, open to remote"
+
+location:
+  country: "Georgia"
+  city: "Tbilisi"
+  timezone: "GMT+4"
+  visa_status: "Georgian citizen"
+  onsite_availability: "Tbilisi on-site or hybrid"

@@ -1,0 +1,307 @@
+# Career-Ops GE — Portal Scanner Configuration
+# Georgian job market portals + international remote-friendly companies hiring from Georgia.
+#
+# HOW TO CUSTOMIZE:
+#   1. Copy this file to portals.yml in the project root
+#   2. Edit title_filter.positive with YOUR target role keywords
+#   3. Add/remove companies in tracked_companies
+#   4. Adjust search_queries for your preferred job boards
+#   5. Set enabled: false on companies you don't care about
+
+# -- Title filter --
+# The scanner uses these keywords to decide if a title is relevant.
+# At least 1 positive must match AND 0 negatives must match (case-insensitive).
+
+title_filter:
+  positive:
+    # -- Development --
+    - "Developer"
+    - "Engineer"
+    - "Programmer"
+    - "პროგრამისტი"
+    - "დეველოპერი"
+    - "ინჟინერი"
+    # -- Frontend --
+    - "Frontend"
+    - "Front-End"
+    - "React"
+    - "Angular"
+    - "Vue"
+    # -- Backend --
+    - "Backend"
+    - "Back-End"
+    - "Node.js"
+    - "Python"
+    - "Java"
+    - "C#"
+    - ".NET"
+    # -- Full-Stack --
+    - "Full Stack"
+    - "Full-Stack"
+    - "Fullstack"
+    # -- Mobile --
+    - "iOS"
+    - "Android"
+    - "Mobile"
+    - "Flutter"
+    - "React Native"
+    # -- DevOps / Infra --
+    - "DevOps"
+    - "SRE"
+    - "Cloud"
+    - "Infrastructure"
+    # -- Data --
+    - "Data Engineer"
+    - "Data Analyst"
+    - "Data Scientist"
+    - "BI"
+    - "Analytics"
+    # -- QA --
+    - "QA"
+    - "Test"
+    - "Quality Assurance"
+    - "ტესტერი"
+    # -- Design --
+    - "UI/UX"
+    - "UX"
+    - "Designer"
+    - "დიზაინერი"
+    # -- Product / Project --
+    - "Product Manager"
+    - "Project Manager"
+    - "Scrum"
+    - "Agile"
+    # -- AI/ML --
+    - "AI"
+    - "ML"
+    - "Machine Learning"
+    - "NLP"
+    # -- IT / Support --
+    - "IT"
+    - "System Administrator"
+    - "ადმინისტრატორი"
+    - "Help Desk"
+    - "Support Engineer"
+  negative:
+    # Add keywords for roles you want to exclude
+    - "Intern"      # Remove if you're looking for internships
+    - "სტაჟიორი"
+  seniority_boost:
+    - "Senior"
+    - "Lead"
+    - "Head"
+    - "Principal"
+    - "Staff"
+    - "უფროსი"
+    - "წამყვანი"
+
+# -- Georgian Job Portals --
+# These are the main portals for the Georgian job market.
+
+search_queries:
+  # -- jobs.ge (largest Georgian portal) --
+  - name: jobs.ge — IT & Tech
+    query: 'site:jobs.ge IT OR developer OR engineer OR programmer OR პროგრამისტი'
+    enabled: true
+
+  - name: jobs.ge — Design & Product
+    query: 'site:jobs.ge designer OR "product manager" OR UX OR დიზაინერი'
+    enabled: true
+
+  # -- hr.ge --
+  - name: hr.ge — Tech
+    query: 'site:hr.ge developer OR engineer OR IT OR პროგრამისტი'
+    enabled: true
+
+  # -- myjobs.ge --
+  - name: myjobs.ge — Tech
+    query: 'site:myjobs.ge developer OR engineer OR IT'
+    enabled: true
+
+  # -- LinkedIn Georgia --
+  - name: LinkedIn — Georgia Tech
+    query: 'site:linkedin.com/jobs "Georgia" OR "Tbilisi" developer OR engineer OR IT remote OR onsite'
+    enabled: true
+
+  - name: LinkedIn — Georgia Product
+    query: 'site:linkedin.com/jobs "Georgia" OR "Tbilisi" "product manager" OR designer OR analyst'
+    enabled: true
+
+  # -- International remote-friendly (hiring from Georgia) --
+  - name: RemoteOK — From Georgia
+    query: 'site:remoteok.com developer OR engineer "Georgia" OR "anywhere"'
+    enabled: true
+
+  - name: WeWorkRemotely — Global
+    query: 'site:weworkremotely.com developer OR engineer'
+    enabled: false  # Enable if targeting international remote
+
+  # -- Greenhouse (international companies with Georgia-friendly remote) --
+  - name: Greenhouse — Remote EMEA
+    query: 'site:boards.greenhouse.io OR site:job-boards.greenhouse.io developer OR engineer "remote" "EMEA" OR "Europe" OR "Georgia"'
+    enabled: false
+
+  # -- Ashby (startups) --
+  - name: Ashby — Remote Global
+    query: 'site:jobs.ashbyhq.com developer OR engineer "remote" "global" OR "worldwide" OR "EMEA"'
+    enabled: false
+
+# -- Tracked Companies --
+# Companies whose career pages are checked directly via Playwright.
+# Covers major Georgian employers + international companies with Georgia offices.
+
+tracked_companies:
+
+  # ===== GEORGIAN TECH COMPANIES =====
+
+  - name: TBC Bank
+    careers_url: https://www.tbcbank.ge/web/en/web/guest/careers
+    notes: "Largest private bank. Strong tech team. Tbilisi."
+    enabled: true
+
+  - name: Bank of Georgia
+    careers_url: https://bankofgeorgia.ge/en/careers
+    notes: "Major bank with growing tech division. Tbilisi."
+    enabled: true
+
+  - name: Sweeft Digital
+    careers_url: https://sweeftdigital.com/careers
+    notes: "Software development company. Tbilisi."
+    enabled: true
+
+  - name: Flat Rock Technology
+    careers_url: https://flatrocktech.com/careers
+    notes: "Outsourcing company. Tbilisi office."
+    enabled: true
+
+  - name: Omedia
+    careers_url: https://omedia.ge/careers
+    notes: "Digital agency. Tbilisi."
+    enabled: true
+
+  - name: Redberry
+    careers_url: https://redberry.international/careers
+    notes: "Digital agency. Tbilisi. Strong brand."
+    enabled: true
+
+  - name: Keepz
+    careers_url: https://keepz.me
+    scan_method: websearch
+    scan_query: '"keepz" careers OR jobs Tbilisi'
+    notes: "Fintech startup. Tbilisi."
+    enabled: true
+
+  - name: Pulsar AI
+    careers_url: https://www.pulsarai.com
+    scan_method: websearch
+    scan_query: '"pulsar ai" careers OR jobs Tbilisi'
+    notes: "AI company. Tbilisi."
+    enabled: true
+
+  - name: Vendoo
+    careers_url: https://vendoo.ge
+    scan_method: websearch
+    scan_query: '"vendoo" careers OR jobs Georgia'
+    notes: "E-commerce platform. Tbilisi."
+    enabled: true
+
+  - name: Crystal
+    careers_url: https://crystal.ge/en/careers
+    notes: "Microfinance org with tech team. Tbilisi."
+    enabled: true
+
+  - name: Space International
+    careers_url: https://space.ge
+    scan_method: websearch
+    scan_query: '"space international" careers OR jobs Tbilisi'
+    notes: "Banking/fintech. Tbilisi."
+    enabled: true
+
+  - name: Liberty Bank
+    careers_url: https://libertybank.ge/en/careers
+    notes: "Major bank. Tbilisi."
+    enabled: true
+
+  - name: Silknet
+    careers_url: https://silknet.com/en/careers
+    notes: "Telecom provider. Tbilisi."
+    enabled: true
+
+  - name: Magticom
+    careers_url: https://magticom.ge
+    scan_method: websearch
+    scan_query: '"magticom" careers OR vacancy Tbilisi'
+    notes: "Telecom provider. Tbilisi."
+    enabled: true
+
+  - name: Tegeta Digital
+    careers_url: https://tegetadigital.com
+    scan_method: websearch
+    scan_query: '"tegeta digital" careers OR jobs'
+    notes: "Digital arm of Tegeta group. Tbilisi."
+    enabled: true
+
+  - name: Wrike Georgia
+    careers_url: https://www.wrike.com/careers
+    scan_method: websearch
+    scan_query: 'site:wrike.com/careers "Tbilisi" OR "Georgia"'
+    notes: "Project management SaaS. Tbilisi office."
+    enabled: true
+
+  - name: EPAM Georgia
+    careers_url: https://www.epam.com/careers
+    scan_method: websearch
+    scan_query: 'site:epam.com/careers "Tbilisi" OR "Georgia"'
+    notes: "Global IT services. Tbilisi office."
+    enabled: true
+
+  - name: Crocobet
+    careers_url: https://crocobet.com
+    scan_method: websearch
+    scan_query: '"crocobet" careers OR vacancy IT OR developer'
+    notes: "Gaming/betting. Tbilisi. Large tech team."
+    enabled: true
+
+  - name: Adjarabet
+    careers_url: https://adjarabet.com
+    scan_method: websearch
+    scan_query: '"adjarabet" careers OR vacancy IT OR developer'
+    notes: "Gaming/betting (Entain group). Tbilisi. Large tech team."
+    enabled: true
+
+  - name: Optio AI
+    careers_url: https://optio.ai
+    scan_method: websearch
+    scan_query: '"optio.ai" careers OR jobs'
+    notes: "AI/data company. Tbilisi."
+    enabled: true
+
+  - name: DataArt Georgia
+    careers_url: https://www.dataart.com/careers
+    scan_method: websearch
+    scan_query: 'site:dataart.com/careers "Tbilisi" OR "Georgia"'
+    notes: "Global IT services. Tbilisi office."
+    enabled: true
+
+  - name: Freenow Georgia
+    careers_url: https://www.free-now.com/careers
+    scan_method: websearch
+    scan_query: 'site:free-now.com/careers "Tbilisi" OR "Georgia"'
+    notes: "Mobility platform. Tbilisi office."
+    enabled: false
+
+  # ===== GOVERNMENT & NGO TECH =====
+
+  - name: LEPL (Gov Tech)
+    careers_url: https://hr.gov.ge
+    scan_method: websearch
+    scan_query: 'site:hr.gov.ge IT OR developer OR პროგრამისტი'
+    notes: "Government IT positions."
+    enabled: true
+
+  - name: GITA
+    careers_url: https://gita.gov.ge
+    scan_method: websearch
+    scan_query: '"GITA" OR "innovation and technology agency" careers Georgia'
+    notes: "Georgian Innovation and Technology Agency."
+    enabled: true

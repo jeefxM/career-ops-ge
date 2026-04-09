@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Output (generated PDFs)
+output/
+
+# Personal data (created during onboarding)
+cv.md
+config/profile.yml
+portals.yml
+article-digest.md
+
+# Tracker data
+data/applications.md
+data/pipeline.md
+data/scan-history.tsv
+
+# Batch processing artifacts
+batch/batch-input.tsv
+batch/batch-state.tsv
+batch/logs/
+batch/tracker-additions/*.tsv
+batch/tracker-additions/merged/
+
+# Reports (contain personal evaluation data)
+reports/*.md
+
+# JDs
+jds/
+
+# Temp files
+/tmp/
+*.bak
+
+# Playwright
+.playwright-mcp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lock files
+batch-runner.pid
+package-lock.json
