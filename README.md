@@ -17,9 +17,9 @@ Fork of [career-ops](https://github.com/santifer/career-ops) — redesigned for 
 
 ### Prerequisites
 
-- [Claude Code](https://claude.ai/claude-code) installed
+- [Claude Code](https://claude.ai/claude-code) installed and authenticated
 - Node.js 18+
-- `npm install` (for Playwright PDF generation)
+- A Playwright-compatible browser (Chromium) for portal scanning and PDF generation
 
 ### Setup
 
@@ -27,9 +27,10 @@ Fork of [career-ops](https://github.com/santifer/career-ops) — redesigned for 
 git clone https://github.com/jeefxM/career-ops-ge.git
 cd career-ops-ge
 npm install
+npx playwright install chromium
 ```
 
-Then open Claude Code in this directory. The system will detect it's a fresh install and guide you through onboarding:
+Then open Claude Code in this directory (`claude` in terminal). The system will detect it's a fresh install and guide you through onboarding:
 
 1. **CV** — Paste your CV, LinkedIn URL, or describe your experience
 2. **Profile** — Your name, target roles, salary range, preferences
@@ -87,6 +88,18 @@ Everything is customizable:
 | CV template design | `templates/cv-template.html` |
 | Scoring weights | `modes/_shared.md` |
 | Role archetypes | `modes/_shared.md` |
+
+## How It Works
+
+career-ops-ge runs entirely inside [Claude Code](https://claude.ai/claude-code). When you open Claude Code in this directory, it loads the CLAUDE.md instructions and the `/job-search` slash command automatically.
+
+**Under the hood:**
+- **Playwright** — scans company career pages, verifies if job listings are still active, and renders HTML CVs to PDF
+- **Claude Code tools** — reads/writes local files (reports, tracker, pipeline), manages the data pipeline
+- **No external APIs or accounts needed** — everything runs locally on your machine
+
+**Optional but recommended:**
+- A [Playwright MCP server](https://github.com/anthropics/anthropic-quickstarts/tree/main/mcp-playwright) connected to Claude Code for browser-based scanning. Without it, scanning still works but uses basic web fetching instead of full browser rendering.
 
 ## Ethical Use
 

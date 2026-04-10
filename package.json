@@ -1,1 +1,24 @@
-/Users/davit/career-ops/package.json
+{
+  "name": "career-ops-ge",
+  "version": "1.0.0",
+  "description": "AI-powered job search pipeline for the Georgian job market, built on Claude Code",
+  "scripts": {
+    "verify": "node verify-pipeline.mjs",
+    "normalize": "node normalize-statuses.mjs",
+    "dedup": "node dedup-tracker.mjs",
+    "merge": "node merge-tracker.mjs",
+    "pdf": "node generate-pdf.mjs",
+    "sync-check": "node cv-sync-check.mjs"
+  },
+  "keywords": ["ai", "job-search", "claude-code", "career", "automation", "georgia", "tbilisi"],
+  "author": "Davit Maisuradze",
+  "homepage": "https://github.com/jeefxM/career-ops-ge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeefxM/career-ops-ge"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.58.1"
+  }
+}
