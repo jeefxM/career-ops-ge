@@ -147,7 +147,7 @@ search_queries:
     enabled: false
 
 # -- Tracked Companies --
-# Companies whose career pages are checked directly via Playwright.
+# Companies whose career pages are checked directly via WebFetch or API.
 # Covers major Georgian employers + international companies with Georgia offices.
 
 tracked_companies:

@@ -19,7 +19,7 @@ Fork of [career-ops](https://github.com/santifer/career-ops) — redesigned for 
 
 - [Claude Code](https://claude.ai/claude-code) installed and authenticated
 - Node.js 18+
-- A Playwright-compatible browser (Chromium) for portal scanning and PDF generation
+- Chromium (for PDF generation via Puppeteer)
 
 ### Setup
 
@@ -27,7 +27,7 @@ Fork of [career-ops](https://github.com/santifer/career-ops) — redesigned for 
 git clone https://github.com/jeefxM/career-ops-ge.git
 cd career-ops-ge
 npm install
-npx playwright install chromium
+# Chromium is only needed for PDF generation
 ```
 
 Then open Claude Code in this directory (`claude` in terminal). The system will detect it's a fresh install and guide you through onboarding:
@@ -62,7 +62,7 @@ Or just paste a job URL — the system will automatically evaluate it, generate 
 ### Job Portals
 - jobs.ge, hr.ge, myjobs.ge
 - LinkedIn (Georgia filter)
-- Company career pages (direct Playwright scanning)
+- Company career pages (via WebFetch + HTTP APIs)
 
 ### Tracked Companies (25+)
 TBC Bank, Bank of Georgia, Sweeft Digital, Flat Rock Technology, Redberry, Omedia, Crystal, Liberty Bank, Silknet, Magticom, EPAM Georgia, Wrike Georgia, Crocobet, Adjarabet, Tegeta Digital, Pulsar AI, Optio AI, DataArt Georgia, and more.
@@ -94,12 +94,10 @@ Everything is customizable:
 career-ops-ge runs entirely inside [Claude Code](https://claude.ai/claude-code). When you open Claude Code in this directory, it loads the CLAUDE.md instructions and the `/job-search` slash command automatically.
 
 **Under the hood:**
-- **Playwright** — scans company career pages, verifies if job listings are still active, and renders HTML CVs to PDF
+- **WebFetch + HTTP APIs** — scans Georgian portals (jobs.ge, hr.ge, myjobs.ge) via direct API calls. No browser needed.
+- **Puppeteer** — PDF generation only (HTML → PDF)
 - **Claude Code tools** — reads/writes local files (reports, tracker, pipeline), manages the data pipeline
 - **No external APIs or accounts needed** — everything runs locally on your machine
-
-**Optional but recommended:**
-- A [Playwright MCP server](https://github.com/anthropics/anthropic-quickstarts/tree/main/mcp-playwright) connected to Claude Code for browser-based scanning. Without it, scanning still works but uses basic web fetching instead of full browser rendering.
 
 ## Ethical Use
 

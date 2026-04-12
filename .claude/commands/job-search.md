@@ -59,7 +59,7 @@ Parse `$ARGUMENTS` to determine the mode. If empty, show the command reference.
 When evaluating a job:
 
 1. Read `cv.md` and `config/profile.yml`
-2. Fetch the JD from the URL (use Playwright: browser_navigate + browser_snapshot)
+2. Fetch the JD from the URL (use WebFetch, or Georgian portal APIs for jobs.ge/hr.ge/myjobs.ge — see modes/scan.md Nivel 0)
 3. If the listing is closed/404, mark as CLOSED and move on
 4. Detect archetype from profile.yml target roles
 5. Score 1-5 based on: stack match, remote policy, seniority fit, comp range, visa/geo
@@ -70,7 +70,7 @@ When evaluating a job:
 ## Scan Mode
 
 1. Read `portals.yml` for companies and search queries
-2. Use Playwright to visit each careers_url and extract job listings
+2. Use WebFetch or Georgian portal APIs to extract job listings from each careers_url
 3. Filter by title_filter keywords (positive must match, negative must not)
 4. Dedup against scan-history.tsv and applications.md
 5. Add new matches to pipeline.md
@@ -84,5 +84,5 @@ When evaluating a job:
 - If score < 3.0, recommend SKIP with reason
 - All reports must include **URL:** in header
 - Generate content in the language of the JD (Georgian or English, auto-detect)
-- Use Playwright (not WebFetch) to verify if offers are still active
+- Use WebFetch to verify if offers are still active (for Georgian portals use their APIs directly)
 - After batch evaluations, run `node merge-tracker.mjs`
