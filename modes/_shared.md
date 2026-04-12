@@ -169,8 +169,8 @@ If the candidate has a live demo/dashboard (check profile.yml), offer access in 
 | Tool | Use |
 |------|-----|
 | WebSearch | Comp research, trends, company culture, LinkedIn contacts, fallback for JDs |
-| WebFetch | Fallback for extracting JDs from static pages |
-| Playwright | Verify if offers are still active (browser_navigate + browser_snapshot), extract JDs from SPAs. **CRITICAL: NEVER launch 2+ agents with Playwright in parallel -- they share a single browser instance.** |
+| WebFetch | Extract JDs from any portal (primary method). Also verify if offers are still active. |
+| Georgian APIs | jobs.ge (HTML+UA), hr.ge (POST JSON), myjobs.ge (GET JSON) — see `modes/scan.md` Nivel 0 for exact endpoints. No Playwright needed. |
 | Read | cv.md, article-digest.md, cv-template.html |
 | Write | Temporary HTML for PDF, applications.md, reports .md |
 | Edit | Update tracker |

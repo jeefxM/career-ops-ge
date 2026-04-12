@@ -141,16 +141,17 @@ This system is designed to be customized by YOU (Claude). When the user asks you
 
 ## Offer Verification -- MANDATORY
 
-**NEVER trust WebSearch/WebFetch to verify if an offer is still active.** ALWAYS use Playwright:
-1. `browser_navigate` to the URL
-2. `browser_snapshot` to read content
-3. Only footer/navbar without JD = closed. Title + description + Apply = active.
+**NEVER trust WebSearch to verify if an offer is still active.** Use WebFetch to check:
+1. WebFetch the URL and check if the JD content is present
+2. Only footer/navbar without JD = closed. Title + description + Apply = active.
+3. For Georgian portals (jobs.ge, hr.ge, myjobs.ge) use their APIs directly — see `modes/scan.md` Nivel 0.
 
 ---
 
 ## Stack and Conventions
 
-- Node.js (mjs modules), Playwright (PDF + scraping), YAML (config), HTML/CSS (template), Markdown (data)
+- Node.js (mjs modules), Puppeteer (PDF generation only), YAML (config), HTML/CSS (template), Markdown (data)
+- **NO Playwright for scraping.** Use WebFetch or direct HTTP APIs instead. See `modes/scan.md` for Georgian portal APIs.
 - Scripts in `.mjs`, configuration in YAML
 - Output in `output/` (gitignored), Reports in `reports/`
 - JDs in `jds/` (referenced as `local:jds/{file}` in pipeline.md)

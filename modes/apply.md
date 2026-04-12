@@ -1,11 +1,11 @@
-# Mode: apply — Live Application Assistant
+# Modo: apply — Asistente de Aplicación en Vivo
 
 Modo interactivo para cuando el candidato está rellenando un formulario de aplicación en Chrome. Lee lo que hay en pantalla, carga el contexto previo de la oferta, y genera respuestas personalizadas para cada pregunta del formulario.
 
 ## Requisitos
 
-- **Mejor con Playwright visible**: En modo visible, el candidato ve el navegador y Claude puede interactuar con la página.
-- **Sin Playwright**: el candidato comparte un screenshot o pega las preguntas manualmente.
+- **Con Chrome DevTools MCP**: Si está conectado, Claude puede leer la página activa directamente.
+- **Sin Chrome**: el candidato comparte un screenshot o pega las preguntas manualmente.
 
 ## Workflow
 
@@ -22,9 +22,9 @@ Modo interactivo para cuando el candidato está rellenando un formulario de apli
 
 ## Paso 1 — Detectar la oferta
 
-**Con Playwright:** Tomar snapshot de la página activa. Leer título, URL, y contenido visible.
+**Con Chrome DevTools MCP:** Usar `take_snapshot` de la página activa. Leer título, URL, y contenido visible.
 
-**Sin Playwright:** Pedir al candidato que:
+**Sin Chrome:** Pedir al candidato que:
 - Comparta un screenshot del formulario (Read tool lee imágenes)
 - O pegue las preguntas del formulario como texto
 - O diga empresa + rol para que lo busquemos
